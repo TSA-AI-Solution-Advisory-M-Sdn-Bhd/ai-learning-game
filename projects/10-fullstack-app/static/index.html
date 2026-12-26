@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>我的 AI 助手</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>我的 AI 助手</h1>
+    <span id="mode"></span>
+    <button id="clear" type="button">清空对话</button>
+  </header>
+  <main id="log" role="log" aria-live="polite" aria-label="对话"></main>
+  <form id="form">
+    <label for="text" class="hidden">输入你的问题</label>
+    <textarea id="text" rows="1" maxlength="2000" placeholder="输入问题，按回车发送，Shift + 回车换行" autofocus></textarea>
+    <button id="send" type="submit">发送</button>
+  </form>
+</body>
+</html>

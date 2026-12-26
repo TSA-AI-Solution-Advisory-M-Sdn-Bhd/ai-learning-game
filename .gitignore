@@ -1,0 +1,14 @@
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+.env
+.env.*
+!.env.example
+*.db
+*.db-*
+
+# 运行项目时生成的个人数据
+projects/07-tool-agent/todos.json
+projects/08-mcp-server/notes.json
+projects/10-fullstack-app/data/

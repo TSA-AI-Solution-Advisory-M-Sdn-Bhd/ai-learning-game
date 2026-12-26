@@ -1,0 +1,21 @@
+[
+  {"question": "衣服有破洞，运费谁出？", "expect": "质量问题"},
+  {"question": "买回来几天之内可以退？", "expect": "退货时限"},
+  {"question": "尺码不合适退货，运费要自己付吗？", "expect": "非质量问题的运费"},
+  {"question": "怎么换成大一号的？", "expect": "换货流程"},
+  {"question": "内衣可以退吗？", "expect": "不支持退货的商品"},
+  {"question": "退款多久到账？", "expect": "退款到账"},
+  {"question": "今天下单什么时候发货？", "expect": "发货时间"},
+  {"question": "买多少钱可以免配送费？", "expect": "配送费用"},
+  {"question": "地址填错了怎么改？", "expect": "修改地址"},
+  {"question": "E-4031 是什么意思？", "expect": "查询物流"},
+  {"question": "发票可以补开吗？", "expect": "电子发票"},
+  {"question": "积分会过期吗？", "expect": "会员积分"},
+  {"question": "金卡打几折？", "expect": "会员等级"},
+  {"question": "黑色的衣服怎么洗？", "expect": "洗涤方法"},
+  {"question": "客服几点下班？", "expect": "客服时间"},
+  {"question": "我不想要了，能把钱还我吗？", "expect": "退货时限"},
+  {"question": "你们老板叫什么名字？", "expect": null},
+  {"question": "明天会不会下雨？", "expect": null},
+  {"question": "可以帮我写一首诗吗？", "expect": null}
+]
