@@ -1,4 +1,4 @@
-const WORKSHOP_INTRO = `十个项目都在 ‹projects› 文件夹里，只需要 Python 3.10 以上，**不用安装任何库，也不用花钱**。需要大模型的项目，默认使用离线模拟回答，想接真实模型时，再按 ‹projects/README.md› 的说明打开。
+const WORKSHOP_INTRO = `十个项目不在网页里，在电脑上的“AI闯关之旅”文件夹里，打开其中的 ‹projects›。它们只需要 Python 3.10 以上，**不用安装任何库，也不用花钱**。需要大模型的项目，默认使用离线模拟回答，想接真实模型时，再按 ‹projects/README.md› 的说明打开。
 
 打开终端，先用 ‹cd› 进入 ‹projects› 文件夹，再运行下面的命令。`;
 const PROJECTS = [

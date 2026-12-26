@@ -16,7 +16,7 @@ const installCard = () => {
   let how;
   if (installed()) how = '你正在使用安装好的应用版。';
   else if (!onWeb) how = '现在是双击打开的网页版。想装成应用，请双击文件夹里的“启动PWA.command”，再回到这一页安装。装之前先导出存档，到那边再导入。';
-  else if (installEvent) how = '装好后会有自己的图标和窗口，不用再找文件夹。';
+  else if (installEvent) how = '装好后会有自己的图标和窗口，点图标就能玩。';
   else if (ios) how = '点浏览器的分享按钮，选“添加到主屏幕”。';
   else if (safari) how = '在菜单栏选“文件”，再选“添加到程序坞”。';
   else how = '点地址栏右侧的安装图标，或在浏览器菜单里选“安装”。找不到的话，换用 Chrome、Edge 或 Safari 打开。';
