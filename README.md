@@ -4,6 +4,8 @@ Learn AI by playing. AI Quest is a browser game with 9 chapters, 53 levels and 9
 
 **Play now: https://ai-learning-game-seven.vercel.app**
 
+![The map: every level is a neuron, and passed levels light up](docs/screenshots/map.png)
+
 The Chinese name is 《AI 通关》. The game runs in English, Chinese (中文) and Malay (Bahasa Melayu).
 
 ## At a glance
@@ -21,12 +23,43 @@ The Chinese name is 《AI 通关》. The game runs in English, Chinese (中文) 
 
 ## Contents
 
+- [Screenshots](#screenshots)
 - [How to play](#how-to-play)
 - [Features](#features)
 - [Curriculum](#curriculum)
 - [The ten projects](#the-ten-projects)
 - [For developers](#for-developers)
 - [Good to know](#good-to-know)
+
+## Screenshots
+
+The progress shown is sample data. Click a picture to see it full size.
+
+| Lesson | Question |
+| --- | --- |
+| ![A lesson page about Transformers in the light theme](docs/screenshots/lesson.png) | ![A single choice question answered correctly, with its explanation](docs/screenshots/quiz.png) |
+
+| Lab: train a neural network | Lab: practice terminal |
+| --- | --- |
+| ![A small neural network separating two rings of points](docs/screenshots/lab-neural-network.png) | ![A practice terminal with a checklist of commands](docs/screenshots/lab-terminal.png) |
+
+| Lab: search for RAG | Boss fight |
+| --- | --- |
+| ![Search scores for eight passages and the finished prompt](docs/screenshots/lab-rag.png) | ![The Boss Hallucination with half its health left](docs/screenshots/boss.png) |
+
+| Projects | Terms |
+| --- | --- |
+| ![The Projects page with commands to copy](docs/screenshots/projects.png) | ![The glossary with a search box](docs/screenshots/terms.png) |
+
+**Your progress**
+
+![The Me page with rank, totals and the activation map](docs/screenshots/me.png)
+
+**On a phone, in three languages**
+
+| English | Bahasa Melayu | 中文 |
+| --- | --- | --- |
+| ![The map on a phone in English](docs/screenshots/phone-map-en.png) | ![A lesson on a phone in Malay](docs/screenshots/phone-lesson-ms.png) | ![A lab on a phone in Chinese](docs/screenshots/phone-lab-zh.png) |
 
 ## How to play
 
@@ -368,6 +401,7 @@ The game is plain HTML, CSS and JavaScript. There is no framework, no build step
 | `game/manifest*.webmanifest` | App name and icons, one file per language |
 | `projects/` | The ten Python projects |
 | `tools/serve.py` | Local server, reachable only from this computer |
+| `docs/screenshots/` | The pictures in this README. Not part of the website |
 
 ### Change content or translations
 
