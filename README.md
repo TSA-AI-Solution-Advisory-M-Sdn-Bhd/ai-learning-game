@@ -430,3 +430,7 @@ If you add a file to the game, add it to the list in `game/sw.js` and raise the 
 - Models, prices and laws change quickly. Check the official sources before you rely on them.
 - The English and Malay texts are translations that have not been reviewed by native speakers yet.
 - The phone layout was tested at phone screen sizes in a desktop browser, not on real phones.
+
+## Licence
+
+Released under the [MIT licence](LICENSE).
