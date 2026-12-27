@@ -1,0 +1,46 @@
+{
+  "id": "./",
+  "name": "AI Quest",
+  "short_name": "AI Quest",
+  "description": "Learn all the basics of AI and how to build projects, in 53 levels and 9 Boss fights.",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#07090d",
+  "background_color": "#07090d",
+  "categories": [
+    "education",
+    "games"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Review",
+      "description": "Go over the questions you missed",
+      "url": "./#/review"
+    },
+    {
+      "name": "Projects",
+      "description": "10 hands-on projects",
+      "url": "./#/workshop"
+    }
+  ]
+}

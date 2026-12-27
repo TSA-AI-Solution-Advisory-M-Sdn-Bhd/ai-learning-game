@@ -1,9 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
-<defs><clipPath id="c"><rect width="512" height="512" rx="0"/></clipPath></defs>
-<g clip-path="url(#c)"><rect width="512" height="512" fill="#e9d9ae"/>
-<path d="M0 330 L70 250 L130 300 L230 150 L320 270 L390 190 L512 320 V512 H0Z" fill="#2b7565"/>
-<path d="M0 400 L110 300 L200 380 L300 280 L420 390 L512 330 V512 H0Z" fill="#174a63"/>
-<path d="M0 460 Q130 410 260 450 T512 440 V512 H0Z" fill="#0f3346"/>
-<g transform="translate(40 40) scale(0.84375)"><rect x="126" y="126" width="260" height="260" rx="20" fill="#b8321f"/>
-<rect x="144" y="144" width="224" height="224" rx="10" fill="none" stroke="#fff" stroke-width="8"/>
-<text x="256" y="322" font-size="190" text-anchor="middle" fill="#fff" font-family="Kaiti SC, STKaiti, KaiTi, serif" font-weight="700">通</text></g></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#22d3ee"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><rect width="512" height="512" rx="0" fill="url(#g)"/><g transform="translate(256 256) scale(0.8) translate(-262 -256)"><g stroke="#061019" stroke-width="15" stroke-linecap="round"><path d="M144 168 264 122M144 168 264 256M144 168 264 390M144 344 264 122M144 344 264 256M144 344 264 390M264 122 384 256M264 256 384 256M264 390 384 256"/></g><g fill="#061019"><circle cx="144" cy="168" r="34"/><circle cx="144" cy="344" r="34"/><circle cx="264" cy="122" r="32"/><circle cx="264" cy="256" r="32"/><circle cx="264" cy="390" r="32"/></g><circle cx="384" cy="256" r="46" fill="#fff"/></g></svg>

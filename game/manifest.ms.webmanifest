@@ -1,0 +1,46 @@
+{
+  "id": "./",
+  "name": "AI Quest",
+  "short_name": "AI Quest",
+  "description": "Pelajari semua asas AI dan cara membina projek melalui 53 tahap dan 9 lawan Boss.",
+  "lang": "ms",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#07090d",
+  "background_color": "#07090d",
+  "categories": [
+    "education",
+    "games"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Ulang kaji",
+      "description": "Semak semula soalan yang salah",
+      "url": "./#/review"
+    },
+    {
+      "name": "Projek",
+      "description": "10 projek praktikal",
+      "url": "./#/workshop"
+    }
+  ]
+}

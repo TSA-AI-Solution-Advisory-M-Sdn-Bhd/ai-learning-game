@@ -11,5 +11,5 @@ const PROJECTS = [
   { dir: '07-tool-agent', name: '会用工具的智能体', what: '它能算术、查日期、管理待办事项。写入动作要先经过你同意，并设有步数上限。', learn: '工具定义、智能体循环、参数校验、人工确认。', after: '6-5', cmds: ['python3 07-tool-agent/main.py "128 乘 46 再减 300 是多少？"', 'python3 07-tool-agent/main.py "添加待办 周五交报告"'], tweak: '自己加一个工具，例如单位换算。' },
   { dir: '08-mcp-server', name: '自己写一个 MCP 服务器', what: '一个笔记本服务器，新旧两代协议都支持，附带测试客户端。', learn: 'JSON-RPC、工具发现、协议版本、标准输入输出。', after: '6-6', cmds: ['python3 08-mcp-server/test_client.py'], tweak: '增加一个 delete_note 工具，并想清楚怎样防止误删。' },
   { dir: '09-evals', name: '评测工具', what: '让两版提示在同一套题上比赛，按类别列出通过率，找出退步的地方。', learn: '题库、自动评分、分类统计、上线判断。', after: '7-6', cmds: ['python3 09-evals/main.py'], tweak: '在 cases.json 里加 5 道刁钻的题。' },
-  { dir: '10-fullstack-app', name: '完整的 AI 网站模板', what: '后端、前端、数据库、限流、日志、测试、Docker、自动化检查一应俱全。复制出去就能当新项目的起点。', learn: '第七境的全部内容。', after: '7-8', cmds: ['python3 10-fullstack-app/server.py', 'python3 -m unittest discover -s 10-fullstack-app/tests'], tweak: '给它加上你自己的资料，变成你的第一个产品。' }
+  { dir: '10-fullstack-app', name: '完整的 AI 网站模板', what: '后端、前端、数据库、限流、日志、测试、Docker、自动化检查一应俱全。复制出去就能当新项目的起点。', learn: '第七章的全部内容。', after: '7-8', cmds: ['python3 10-fullstack-app/server.py', 'python3 -m unittest discover -s 10-fullstack-app/tests'], tweak: '给它加上你自己的资料，变成你的第一个产品。' }
 ];

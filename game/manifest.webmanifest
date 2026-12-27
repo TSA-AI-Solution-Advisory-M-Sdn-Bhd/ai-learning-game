@@ -1,14 +1,14 @@
 {
   "id": "./",
-  "name": "AI 通关文牒",
-  "short_name": "AI通关",
-  "description": "用 53 关和 9 位关主，学会 AI 的全部基础知识和项目搭建。",
+  "name": "AI 通关",
+  "short_name": "AI 通关",
+  "description": "用 53 关和 9 个 Boss，学会 AI 的全部基础知识和项目搭建。",
   "lang": "zh-CN",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "theme_color": "#0f3346",
-  "background_color": "#edf3f2",
+  "theme_color": "#07090d",
+  "background_color": "#07090d",
   "categories": ["education", "games"],
   "icons": [
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
@@ -16,7 +16,7 @@
     { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
-    { "name": "温故", "description": "复习答错的题", "url": "./#/review" },
-    { "name": "工坊", "description": "10 个实战项目", "url": "./#/workshop" }
+    { "name": "复习", "description": "复习答错的题", "url": "./#/review" },
+    { "name": "项目", "description": "10 个实战项目", "url": "./#/workshop" }
   ]
 }

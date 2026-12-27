@@ -31,7 +31,7 @@ class Handler(SimpleHTTPRequestHandler):
 def already_running():
     try:
         with urllib.request.urlopen(URL + "manifest.webmanifest", timeout=2) as r:
-            return json.load(r).get("name") == "AI 通关文牒"
+            return json.load(r).get("name") == "AI 通关"
     except (OSError, ValueError):
         return False
 
@@ -47,7 +47,7 @@ def main():
                 webbrowser.open(URL)
             return
         sys.exit(f"端口 {PORT} 被别的程序占用了。关掉那个程序，再试一次。")
-    print(f"《AI 通关文牒》已启动：{URL}\n\n第一次使用：打开“文牒”页，点“安装”，它就会变成桌面上的应用。\n"
+    print(f"《AI 通关》已启动：{URL}\n\n第一次使用：打开“我的”页，点“安装”，它就会变成桌面上的应用。\n"
           "装好并打开过一次之后，不开这个窗口也能玩。\n\n要停止，按 Control + C，或直接关掉这个窗口。", flush=True)
     if open_page:
         threading.Timer(0.4, webbrowser.open, [URL]).start()

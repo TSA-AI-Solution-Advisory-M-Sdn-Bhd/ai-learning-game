@@ -19,13 +19,14 @@ const btn = (t, cb, cls = '') => h('button.b' + cls, { type: 'button', onclick: 
 const pick = (opts, cb, at = 0) => { const el = h('div.btns', { role: 'group' }); opts.forEach((o, i) => el.append(btn(o, e => { [...el.children].forEach(c => { c.classList.remove('on'); c.setAttribute('aria-pressed', 'false'); }); e.currentTarget.classList.add('on'); e.currentTarget.setAttribute('aria-pressed', 'true'); cb(i); }, i === at ? '.on' : ''))); return el; };
 const canvas = (w, ht, label) => {
   const c = h('canvas', { role: 'img', 'aria-label': label, style: { width: w + 'px', aspectRatio: `${w}/${ht}` } }), r = Math.min(2, devicePixelRatio || 1);
-  c.setAttribute('width', w * r); c.setAttribute('height', ht * r); const g = c.getContext('2d'); g.scale(r, r);
+  c.setAttribute('width', w * r); c.setAttribute('height', ht * r); const g = c.getContext('2d'); g.scale(r, r); c.lw = w;
   c.pos = e => { const b = c.getBoundingClientRect(); return [(e.clientX - b.left) / b.width * w, (e.clientY - b.top) / b.height * ht]; };
   return [c, g];
 };
-const C = { gold: '#b98a35', blue: '#174a63', green: '#2b7565', ink: '#12242e', soft: '#c2d2cf', red: '#9a3412', bg: '#f3f7f6' };
+/* 画布在两种主题下都是深色“屏幕”，所以颜色固定；bg 结尾的是同色的暗底 */
+const C = { gold: '#fbbf24', blue: '#38bdf8', green: '#34d399', ink: '#e6edf3', soft: '#2a3646', red: '#fb7185', bg: '#0b1017', goldBg: '#33290f', blueBg: '#0f2c40', greenBg: '#0e2f27' };
 const dot = (g, x, y, r, c, ring) => { g.beginPath(); g.arc(x, y, r, 0, 7); g.fillStyle = c; g.fill(); if (ring) { g.strokeStyle = ring; g.lineWidth = 1.5; g.stroke(); } };
-const txt = (g, s, x, y, c = C.ink, size = 13, align = 'left') => { g.fillStyle = c; g.font = `${size}px "PingFang SC","Microsoft YaHei",sans-serif`; g.textAlign = align; g.fillText(s, x, y); };
+const txt = (g, s, x, y, c = C.ink, size = 13, align = 'left', halo) => { /* 手机上画布会缩小，字跟着放大，免得看不清 */ size = Math.min(size * 1.6, Math.max(size, 11 * g.canvas.lw / (innerWidth - 62))); g.fillStyle = c; g.font = `${size}px "PingFang SC","Microsoft YaHei",sans-serif`; g.textAlign = align; if (halo) { g.strokeStyle = halo; g.lineWidth = 5; g.lineJoin = 'round'; g.strokeText(s, x, y); } g.fillText(s, x, y); };
 const gauss = r => Math.sqrt(-2 * Math.log(1 - r())) * Math.cos(2 * Math.PI * r());
 
 /* 分类归堆 */
@@ -33,12 +34,12 @@ LABS.sorter = (b, s) => {
   let i = 0, good = 0; const items = shuffle(s.items), got = s.bins.map(() => []);
   const top = h('div', { 'aria-live': 'polite' }), bins = h('div.bins');
   const draw = msg => {
-    top.replaceChildren(...(i < items.length ? [h('span.card', {}, items[i][0])] : [h('p.say', {}, `分完了，${good} / ${items.length} 一次放对。`), h('div.btns', { style: { marginTop: '10px' } }, btn('再来一次', () => { b.replaceChildren(); LABS.sorter(b, s); }))]), msg ? h('p.say', { style: { marginTop: '12px' } }, msg) : '');
+    top.replaceChildren(...(i < items.length ? [h('span.card', {}, items[i][0])] : [h('p.say', {}, _('分完了，{0} / {1} 一次放对。', good, items.length)), h('div.btns', { style: { marginTop: '10px' } }, btn(_('再来一次'), () => { b.replaceChildren(); LABS.sorter(b, s); }))]), msg ? h('p.say', { style: { marginTop: '12px' } }, msg) : '');
     bins.replaceChildren(...s.bins.map((n, k) => h('button.bin', { type: 'button', disabled: i >= items.length, onclick: () => put(k) }, h('b', {}, n), h('ul', {}, got[k].map(x => h('li', {}, x))))));
   };
   const put = k => {
     const [name, ans, why] = items[i], ok = k === ans; if (ok) good++; (ok ? sfx.ok : sfx.no)();
-    got[ans].push(name); i++; draw((ok ? '放对了。' : `应该放进“${s.bins[ans]}”。`) + why);
+    got[ans].push(name); i++; draw((ok ? _('放对了。') : _('应该放进“{0}”。', s.bins[ans])) + why);
     if (i < items.length) bins.children[0].focus({ preventScroll: true });
   };
   b.append(top, bins); draw();
@@ -50,11 +51,11 @@ LABS.tabs = (b, s) => {
 };
 /* 分步演示 */
 LABS.steps = (b, s) => {
-  let i = 0; const list = h('div', { 'aria-live': 'polite', style: { display: 'grid', gap: '10px' } }), go = btn('下一步', () => { i++; draw(); });
+  let i = 0; const list = h('div', { 'aria-live': 'polite', style: { display: 'grid', gap: '10px' } }), go = btn(_('下一步'), () => { i++; draw(); });
   const draw = () => {
     const [who, what] = s.steps[i]; if (!i) list.replaceChildren();
     list.append(h('div', {}, h('b', {}, `${i + 1}. ${who}`), h('p.say', { style: { minHeight: '0', fontFamily: /[{}]/.test(what) ? 'var(--mono)' : '', fontSize: /[{}]/.test(what) ? '14px' : '' } }, what)));
-    go.textContent = i < s.steps.length - 1 ? `下一步（${i + 1} / ${s.steps.length}）` : '从头再看'; if (i === s.steps.length - 1) i = -1;
+    go.textContent = i < s.steps.length - 1 ? _('下一步（{0} / {1}）', i + 1, s.steps.length) : _('从头再看'); if (i === s.steps.length - 1) i = -1;
   };
   b.append(list, h('div.btns', { style: { marginTop: '14px' } }, go)); draw();
 };
@@ -85,9 +86,9 @@ const TERMS = {
     ['停掉它', /^docker stop (9c1f0e2ab7d4|9c1f\w*)$/, 'docker stop 9c1f0e2ab7d4', '9c1f0e2ab7d4'] ], ls: [], end: '同一个镜像，换到任何一台装有 Docker 的机器都能这样运行。' }
 };
 LABS.terminal = (b, s) => {
-  const T = TERMS[s.set]; let at = 0, prompt = T.prompt;
-  const out = h('div.term-sim', { role: 'log', tabindex: '0', 'aria-label': '终端输出' }), tasks = h('ul.tasks');
-  const inp = h('input', { type: 'text', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', 'aria-label': '输入命令', placeholder: '在这里输入命令，按回车' });
+  const T0 = TERMS[s.set], T = { prompt: T0.prompt, tasks: T0.tasks.map(([t, re, cmd, out, x]) => [_(t), re, _(cmd), _(out), x]), ls: T0.ls, end: _(T0.end) }; let at = 0, prompt = T.prompt;
+  const out = h('div.term-sim', { role: 'log', tabindex: '0', 'aria-label': _('终端输出') }), tasks = h('ul.tasks');
+  const inp = h('input', { type: 'text', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', 'aria-label': _('输入命令'), placeholder: _('在这里输入命令，按回车') });
   const print = (t, c = '') => { if (t) { out.append(h('div' + c, {}, t)); out.scrollTop = out.scrollHeight; } };
   const draw = () => tasks.replaceChildren(...T.tasks.map(([t], i) => h('li' + (i < at ? '.ok' : i === at ? '.now' : ''), {}, t)));
   const run = raw => {
@@ -95,14 +96,14 @@ LABS.terminal = (b, s) => {
     const t = T.tasks[at];
     if (t && t[1].test(c)) { print(t[3]); if (t[4]) prompt = t[4].prompt; at++; sfx.ok(); draw(); if (at === T.tasks.length) print(T.end); return; }
     if (c === 'clear') { out.replaceChildren(); return; }
-    if (c === 'help') { print('按上面的任务输入命令。卡住了就点“给我提示”。'); return; }
-    if (c === 'pwd') { print('/Users/你' + prompt.replace(/^.*~/, '')); return; }
-    if (/^ls\b/.test(c)) { print(T.ls[at] || '（没有要显示的文件）'); return; }
-    if (T.tasks.slice(0, at).some(x => x[1].test(c))) { print('这一步已经完成了，看看下一个任务。'); return; }
-    if (T.tasks.slice(at + 1).some(x => x[1].test(c))) { print('命令是对的，但先完成前面标着 ▸ 的任务。', '.err'); return; }
-    print(/^(git|docker|pip3?|python3?|cd|mkdir|curl|source|\.)( |$)/.test(c) ? '这条命令和当前任务不一致。检查拼写、空格和名字。' : `command not found: ${c.split(' ')[0]}`, '.err');
+    if (c === 'help') { print(_('按上面的任务输入命令。卡住了就点“给我提示”。')); return; }
+    if (c === 'pwd') { print(_('/Users/你') + prompt.replace(/^.*~/, '')); return; }
+    if (/^ls\b/.test(c)) { print(T.ls[at] || _('（没有要显示的文件）')); return; }
+    if (T.tasks.slice(0, at).some(x => x[1].test(c))) { print(_('这一步已经完成了，看看下一个任务。')); return; }
+    if (T.tasks.slice(at + 1).some(x => x[1].test(c))) { print(_('命令是对的，但先完成前面标着 ▸ 的任务。'), '.err'); return; }
+    print(/^(git|docker|pip3?|python3?|cd|mkdir|curl|source|\.)( |$)/.test(c) ? _('这条命令和当前任务不一致。检查拼写、空格和名字。') : `command not found: ${c.split(' ')[0]}`, '.err');
   };
   inp.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { run(inp.value); inp.value = ''; } });
-  b.append(tasks, out, h('div.term-in', {}, inp, btn('运行', () => { run(inp.value); inp.value = ''; inp.focus(); }), btn('给我提示', () => { if (T.tasks[at]) { inp.value = T.tasks[at][2]; inp.focus(); } })));
-  draw();
+  b.append(tasks, out, h('div.term-in', {}, inp, btn(_('运行'), () => { run(inp.value); inp.value = ''; inp.focus(); }), btn(_('给我提示'), () => { if (T.tasks[at]) { inp.value = T.tasks[at][2]; inp.focus(); } })));
+  draw(); print(_('照着上面的任务输入命令，按回车运行。'), '.sys');
 };
